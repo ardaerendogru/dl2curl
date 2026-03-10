@@ -1,0 +1,54 @@
+dl2curl — Intercept any browser download and instantly get a ready-to-paste curl, wget, or aria2c command — with full headers, cookies, and authentication tokens.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔥 WHY THIS EXISTS
+
+Downloading files on a remote server? Need to resume a download in terminal? Tired of expired Dropbox/Google Drive links? This extension captures the exact request your browser made — headers, cookies, auth tokens, everything — and turns it into a working command.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ FEATURES
+
+✅ One-click curl / wget / aria2c commands
+✅ Captures real request headers (User-Agent, Authorization, Referer, etc.)
+✅ Captures cookies automatically
+✅ Follows redirects (Dropbox, Google Drive, etc.)
+✅ Pause & Capture mode — pauses the download so you can grab the command first
+✅ Silent mode — captures without interrupting your download
+✅ POST request body support
+✅ aria2c multi-threaded download commands (16 connections)
+✅ Clean dark UI
+✅ 100% local — no data ever leaves your machine
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 HOW TO USE
+
+1. Click a download link on any website
+2. The download pauses and the extension badge lights up
+3. Click the extension icon
+4. Hit the "curl", "wget", or "aria2c" button to copy
+5. Paste into your terminal
+6. Optionally resume or cancel the browser download
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 PERFECT FOR
+
+• Downloading on remote servers / VPS via SSH
+• Resuming interrupted large downloads 
+• Dropbox, Google Drive, OneDrive authenticated downloads
+• Scripting and automation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔒 PRIVACY
+
+Everything stays on your machine. No analytics, no tracking, no external requests. See full privacy policy in the link below.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open source: github.com/ardaerendogru/download-to-curl
+
+☕ Found this useful? Buy me a coffee: buymeacoffee.com/ardaerendogru

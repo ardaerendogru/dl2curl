@@ -1,0 +1,82 @@
+{
+  "extensionName": {
+    "message": "dl2curl",
+    "description": "Extension name"
+  },
+  "extensionShortName": {
+    "message": "dl2curl",
+    "description": "Short extension name"
+  },
+  "extensionDescription": {
+    "message": "Intercept downloads and instantly generate curl, wget, and aria2c commands with full headers and cookies.",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "dl2curl",
+    "description": "Popup header title"
+  },
+  "settingsButton": {
+    "message": "⚙",
+    "description": "Settings button text"
+  },
+  "clearButton": {
+    "message": "🗑",
+    "description": "Clear history button text"
+  },
+  "interceptModeLabel": {
+    "message": "Intercept mode",
+    "description": "Label for intercept mode setting"
+  },
+  "interceptModePause": {
+    "message": "Pause & capture",
+    "description": "Option to pause downloads"
+  },
+  "interceptModeSilent": {
+    "message": "Silent capture",
+    "description": "Option to capture without pausing"
+  },
+  "includeAllHeadersLabel": {
+    "message": "Include all request headers",
+    "description": "Checkbox label for including all headers"
+  },
+  "emptyTitle": {
+    "message": "No downloads captured yet.",
+    "description": "Empty state title"
+  },
+  "emptyHint1": {
+    "message": "Start any download and it will appear here with",
+    "description": "Empty state hint part 1"
+  },
+  "emptyHint2": {
+    "message": "ready-to-paste curl / wget / aria2c commands.",
+    "description": "Empty state hint part 2"
+  },
+  "copyButton": {
+    "message": "Copy",
+    "description": "Copy button text"
+  },
+  "copiedButton": {
+    "message": "Copied!",
+    "description": "Copied button text"
+  },
+  "removeButton": {
+    "message": "✕",
+    "description": "Remove button text"
+  },
+  "resumeButton": {
+    "message": "▶ Resume in browser",
+    "description": "Resume download button text"
+  },
+  "cancelButton": {
+    "message": "✕ Cancel",
+    "description": "Cancel download button text"
+  },
+  "toastCopied": {
+    "message": "Copied!",
+    "description": "Toast notification text"
+  },
+  "errorLoading": {
+    "message": "Error loading. Check console.",
+    "description": "Error message when popup fails to load"
+  }
+}

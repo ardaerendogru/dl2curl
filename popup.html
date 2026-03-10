@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 600px;
+      max-height: 520px;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #181825;
+      border-bottom: 1px solid #313244;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 { font-size: 14px; font-weight: 700; color: #cba6f7; }
+
+    .hdr-actions { display: flex; gap: 4px; align-items: center; }
+
+    .hdr-actions button,
+    .hdr-actions .btn-support {
+      background: none;
+      border: 1px solid #45475a;
+      color: #bac2de;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .hdr-actions button:hover,
+    .hdr-actions .btn-support:hover { background: #313244; }
+    .hdr-actions button:focus,
+    .hdr-actions .btn-support:focus { outline: 2px solid #89b4fa; outline-offset: 1px; }
+
+    #settings-panel {
+      padding: 10px 12px;
+      background: #181825;
+      border-bottom: 1px solid #313244;
+    }
+
+    #settings-panel.hidden { display: none; }
+
+    #settings-panel label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    #settings-panel select,
+    #settings-panel input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    #settings-panel select {
+      background: #313244;
+      color: #cdd6f4;
+      border: 1px solid #45475a;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    #settings-panel select:focus { outline: 2px solid #89b4fa; }
+
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: #585b70;
+    }
+
+    .empty .hint { font-size: 11px; margin-top: 6px; }
+
+    .dl-entry { border-bottom: 1px solid #313244; }
+
+    .dl-head {
+      display: flex;
+      align-items: flex-start;
+      padding: 9px 12px;
+      cursor: pointer;
+      gap: 8px;
+    }
+
+    .dl-head:hover { background: #262637; }
+    .dl-head:focus { outline: 2px solid #89b4fa; outline-offset: -2px; }
+
+    .expand-arrow {
+      color: #585b70;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    .dl-entry.open .expand-arrow { transform: rotate(90deg); }
+
+    .dl-info { flex: 1; min-width: 0; }
+
+    .dl-name {
+      font-weight: 600;
+      color: #89b4fa;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dl-url {
+      font-size: 11px;
+      color: #6c7086;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dl-meta {
+      display: flex;
+      gap: 10px;
+      font-size: 10px;
+      color: #585b70;
+      margin-top: 2px;
+    }
+
+    .dl-btns {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+      align-items: flex-start;
+      margin-top: 1px;
+    }
+
+    .dl-btns button {
+      background: #313244;
+      border: none;
+      color: #cdd6f4;
+      padding: 3px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .dl-btns button:hover { background: #45475a; }
+    .dl-btns button:focus { outline: 2px solid #89b4fa; outline-offset: 1px; }
+    .dl-btns .qc { color: #a6e3a1; font-weight: 600; }
+    .dl-btns .rm { color: #f38ba8; }
+
+    .paused-bar {
+      display: flex;
+      gap: 6px;
+      padding: 0 12px 8px 30px;
+    }
+
+    .paused-bar button {
+      border: none;
+      padding: 4px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: inherit;
+    }
+
+    .paused-bar button:focus { outline: 2px solid #89b4fa; outline-offset: 1px; }
+    .paused-bar .btn-resume { background: #a6e3a1; color: #1e1e2e; }
+    .paused-bar .btn-cancel { background: #f38ba8; color: #1e1e2e; }
+
+    .dl-body {
+      display: none;
+      padding: 0 12px 12px 12px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dl-entry.open .dl-body { display: block; }
+
+    .cmd-section { margin-bottom: 10px; }
+
+    .cmd-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .cmd-label span { font-weight: 700; font-size: 11px; color: #f9e2af; }
+
+    .cmd-label button {
+      background: #45475a;
+      border: none;
+      color: #cdd6f4;
+      padding: 2px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .cmd-label button:hover { background: #585b70; }
+    .cmd-label button:focus { outline: 2px solid #89b4fa; outline-offset: 1px; }
+    .cmd-label button.copied { background: #a6e3a1; color: #1e1e2e; }
+
+    .cmd-box {
+      background: #11111b;
+      border: 1px solid #313244;
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 11px;
+      color: #a6adc8;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 160px;
+      overflow-y: auto;
+      line-height: 1.5;
+      user-select: text;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #a6e3a1;
+      color: #1e1e2e;
+      padding: 5px 18px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: opacity 0.25s;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    #toast.hidden { opacity: 0; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #1e1e2e; }
+    ::-webkit-scrollbar-thumb { background: #45475a; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>dl2curl</h1>
+    <div class="hdr-actions">
+      <a href="https://buymeacoffee.com/ardaerendogru" target="_blank" title="Support development" aria-label="Support development" class="btn-support">☕</a>
+      <button id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
+      <button id="btn-clear" title="Clear history" aria-label="Clear history">🗑</button>
+    </div>
+  </header>
+
+  <div id="settings-panel" class="hidden">
+    <label>
+      <span id="lbl-intercept">Intercept mode</span>
+      <select id="opt-intercept" aria-labelledby="lbl-intercept">
+        <option value="pause">Pause &amp; capture</option>
+        <option value="silent">Silent capture</option>
+      </select>
+    </label>
+    <label>
+      <input type="checkbox" id="opt-allheaders">
+      <span id="lbl-allheaders">Include all request headers</span>
+    </label>
+  </div>
+
+  <div id="list"></div>
+
+  <div id="toast" class="hidden">Copied!</div>
+
+  <script type="module" src="popup/index.js"></script>
+</body>
+</html>
